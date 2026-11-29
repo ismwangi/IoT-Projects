@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "author": "Isaac Mwangi",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 4.84, "attrs": {} },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potVoltage",
+      "top": -1.3,
+      "left": -192.2,
+      "attrs": { "value": "0" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potCurrent",
+      "top": 171.5,
+      "left": -201.8,
+      "attrs": { "value": "0" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 79.94,
+      "left": 144.23,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "temp1",
+      "top": 253.78,
+      "left": 218.83,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 244.8,
+      "left": 114.65,
+      "rotate": 90,
+      "attrs": { "value": "4700" }
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 173, "left": 192, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 81.9,
+      "left": -98.7,
+      "rotate": 270,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "potVoltage:VCC", "esp:3V3", "red", [] ],
+    [ "potVoltage:GND", "esp:GND.1", "black", [] ],
+    [ "potVoltage:SIG", "esp:34", "green", [] ],
+    [ "potCurrent:VCC", "esp:3V3", "red", [] ],
+    [ "potCurrent:GND", "esp:GND.1", "black", [] ],
+    [ "potCurrent:SIG", "esp:35", "blue", [] ],
+    [ "oled1:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "esp:22", "oled1:SCL", "violet", [ "h0" ] ],
+    [ "esp:3V3", "oled1:VCC", "red", [ "h0" ] ],
+    [ "esp:GND.2", "relay1:GND", "black", [ "v0" ] ],
+    [ "temp1:GND", "esp:GND.2", "black", [ "h0" ] ],
+    [ "temp1:DQ", "r1:2", "green", [ "h0" ] ],
+    [ "r1:2", "esp:4", "green", [ "h0" ] ],
+    [ "r1:1", "esp:3V3", "green", [ "h-19.2", "v-192" ] ],
+    [ "temp1:VCC", "r1:1", "red", [ "h-38.4", "v-9.6" ] ],
+    [ "esp:26", "relay1:IN", "cyan", [ "h0.15", "v115.2" ] ],
+    [ "esp:5V", "relay1:VCC", "red", [ "h0.15", "v-19.2" ] ],
+    [ "bz1:2", "esp:27", "green", [ "h0" ] ],
+    [ "esp:GND.2", "bz1:1", "black", [ "v0" ] ],
+    [ "esp:21", "oled1:SDA", "yellow", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
