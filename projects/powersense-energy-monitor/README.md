@@ -7,6 +7,12 @@ PowerSense is an ESP32-based IoT prototype demonstrating energy-parameter monito
 **Communication:** Wi-Fi · MQTT  
 **Display:** SSD1306 128×64 OLED
 
+## Live simulation
+
+[Open the public PowerSense project in Wokwi](https://wokwi.com/projects/482052593701966849)
+
+The public Wokwi project is the reference implementation for the firmware and circuit. The repository source files should remain synchronised with this simulation.
+
 ## Overview
 
 The prototype reads simulated voltage and current inputs, measures temperature using a DS18B20 sensor, calculates electrical power and accumulated energy, and presents operating information on an OLED display. It evaluates configurable protection thresholds and responds to detected faults by de-energising a simulated relay output and activating a buzzer alarm.
@@ -101,4 +107,4 @@ The prototype demonstrates an embedded IoT architecture and control concept; it 
 - docs/ – architecture, control logic, and validation notes
 - evidence/ – screenshots and demonstration evidence
 
-The exact tested Wokwi firmware and diagram.json should be copied from the working Wokwi project into this repository before treating it as a fully reproducible source release.
+The exact tested sketch and diagram should be committed from the public Wokwi project export. Until those source assets are added, the repository is documentation-complete but not yet a fully reproducible source release.
