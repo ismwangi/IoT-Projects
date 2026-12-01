@@ -77,7 +77,7 @@ See docs/fault-state-machine.md.
 
 The JSON telemetry includes voltage, current, power, accumulated energy, temperature, overall fault state, relay state, individual fault flags, and sensor status.
 
-The public broker is used for demonstration only. Do not publish private data or rely on this unauthenticated, non-TLS configuration in production.
+The public broker is used for demonstration only.
 
 ## Validation
 
