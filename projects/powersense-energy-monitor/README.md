@@ -107,4 +107,4 @@ The prototype demonstrates an embedded IoT architecture and control concept; it 
 - docs/ – architecture, control logic, and validation notes
 - evidence/ – screenshots and demonstration evidence
 
-The exact tested sketch and diagram should be committed from the public Wokwi project export. Until those source assets are added, the repository is documentation-complete but not yet a fully reproducible source release.
+
