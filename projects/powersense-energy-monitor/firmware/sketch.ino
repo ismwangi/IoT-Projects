@@ -38,7 +38,7 @@
 #define RELAY_PIN 26
 #define BUZZER_PIN 27
 
-// Change this if your relay behaves in reverse.
+// relay behavior normal
 #define RELAY_ACTIVE_LOW false
 
 // 2. OLED CONFIGURATION
