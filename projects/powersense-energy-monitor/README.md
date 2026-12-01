@@ -11,7 +11,7 @@ PowerSense is an ESP32-based IoT prototype demonstrating energy-parameter monito
 
 [Open the public PowerSense project in Wokwi](https://wokwi.com/projects/482052593701966849)
 
-The public Wokwi project is the reference implementation for the firmware and circuit. The repository source files should remain synchronised with this simulation.
+The public Wokwi project is the reference implementation for the firmware and circuit.
 
 ## Overview
 
