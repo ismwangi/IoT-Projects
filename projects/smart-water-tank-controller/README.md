@@ -2,7 +2,7 @@
 
 A simulated ESP32 water tank controller built in [Wokwi](https://wokwi.com). It measures tank level with an ultrasonic sensor and runs a pump through a relay. The control logic is written the way a PLC engineer would write it: hysteresis, interlocks, latched faults, and a clear state machine.
 
-> **Status:** Stage 1 (local control) is complete and verified in the Wokwi simulator. Stage 2 (WiFi + MQTT) and Stage 3 (dashboard) are planned. See the [Roadmap](#roadmap).
+> **Status:** Stage 1 (local control) and Stage 2 (WiFi + MQTT monitoring and remote control) are complete and verified in the Wokwi simulator. Stage 3 (dashboard) is planned. See the [Roadmap](#roadmap).
 
 **Wokwi project:** https://wokwi.com/projects/482219648153724929
 
@@ -18,6 +18,9 @@ A simulated ESP32 water tank controller built in [Wokwi](https://wokwi.com). It 
 - **Fail-safe boot:** the relay is driven OFF before anything else initialises.
 - **Live OLED display:** level bar with threshold markers, pump state, controller state and input status.
 - **Serial telemetry:** one status line per second.
+- **MQTT telemetry:** level, pump state, mode and setpoints published as JSON, with online/offline status and an event log.
+- **Safe remote control:** `auto`, `hold` and `force` modes and adjustable start/stop levels. Remote commands cannot override any interlock, overrides expire on their own, and faults can only be reset at the device.
+- **Network-independent control:** WiFi and MQTT never block or gate the control logic. If the broker is down, the tank is still controlled.
 
 ## Hardware (simulated)
 
@@ -53,7 +56,7 @@ Full step-by-step wiring is in [`docs/wiring.md`](docs/wiring.md).
 
 1. Create a new **ESP32** project on [wokwi.com](https://wokwi.com).
 2. Paste [`firmware/sketch.ino`](firmware/sketch.ino) into the `sketch.ino` tab, and [`simulation/diagram.json`](simulation/diagram.json) and [`simulation/libraries.txt`](simulation/libraries.txt) into the tabs of the same names.
-3. Press **Start**.
+3. Press **Start**. The sketch joins Wokwi's built-in WiFi and connects to a public MQTT broker, so Stage 2 needs no extra wiring.
 
 ## Simulating water
 
@@ -69,6 +72,20 @@ Click the **HC-SR04** while the simulation runs and drag its **Distance** slider
 
 Test procedures with expected results are in [`docs/testing.md`](docs/testing.md).
 
+## Remote monitoring and control (MQTT)
+
+The controller publishes to and listens on topics under `isaacmwangi/tank01/` on the public HiveMQ broker.
+
+| Topic | Direction | Purpose |
+|---|---|---|
+| `status` | out | `online` / `offline` (retained, last-will) |
+| `telemetry` | out | JSON snapshot every 5 s and on change (retained) |
+| `event` | out | State changes, mode changes, rejected commands |
+| `cmd/mode` | in | `auto`, `hold` or `force` |
+| `cmd/setpoints` | in | `25,90` (start %, stop %) or `default` |
+
+Use any MQTT client (for example HiveMQ's browser client) connected to `broker.hivemq.com`. Full topic reference, safety design and the 12-step test list are in [`docs/mqtt.md`](docs/mqtt.md).
+
 ## How it works
 
 The controller runs a once-per-second control tick: read inputs, apply safety interlocks, run the state machine, drive outputs, log. Faults are latched and only the reset button clears them. See [`docs/state-machine.md`](docs/state-machine.md) for the full state diagram and transition table.
@@ -78,20 +95,23 @@ The controller runs a once-per-second control tick: read inputs, apply safety in
 | Constant | Value | Meaning |
 |---|---|---|
 | `DIST_FULL_CM` / `DIST_EMPTY_CM` | 20 / 120 | Sensor-to-water distance at 100% / 0% |
-| `LEVEL_ON_PCT` / `LEVEL_OFF_PCT` | 25 / 90 | Hysteresis thresholds |
+| `LEVEL_ON_DEFAULT` / `LEVEL_OFF_DEFAULT` | 25 / 90 | Hysteresis thresholds (adjustable over MQTT) |
 | `MIN_OFF_MS` | 5000 | Minimum pump-off time (real pumps: 3 to 5 minutes) |
 | `FLOW_GRACE_MS` | 5000 | Priming allowance before no-flow checking |
 | `FLOW_WINDOW_MS` | 20000 | Window in which the level must rise |
 | `MIN_RISE_PCT` | 1.0 | Required rise per window |
 | `SENSOR_FAIL_TICKS` | 3 | Consecutive bad reads before a sensor fault |
 | `SOURCE_RETURN_MS` | 5000 | Source must be stable this long before resuming |
+| `MANUAL_TIMEOUT_MS` | 120000 | `hold` / `force` expire after this (real pumps: 15 to 30 minutes) |
+| `REMOTE_FAULT_RESET` | false | Whether faults may be reset over MQTT |
+| `TOPIC_BASE` | `isaacmwangi/tank01` | MQTT topic prefix |
 
 Timings are shortened for simulation. Scale them up for a real installation.
 
 ## Roadmap
 
 - [x] **Stage 1:** local control, interlocks, OLED, serial telemetry
-- [ ] **Stage 2:** WiFi + MQTT publishing (level, pump state, faults) and remote commands (manual override, setpoints)
+- [x] **Stage 2:** WiFi + MQTT telemetry and remote commands (hold/force modes, setpoints) with interlocks preserved
 - [ ] **Stage 3:** Node-RED dashboard with live level, history and alerts
 - [ ] **Stage 4:** persistent settings, runtime counters and daily usage estimate
 
@@ -101,6 +121,8 @@ Timings are shortened for simulation. Scale them up for a real installation.
 - Many relay modules are active LOW. Invert the relay logic if yours is.
 - Switching a mains pump needs a properly rated contactor, enclosure and protection, not the module's small relay alone.
 - The float input should be debounced in a real installation, since water surface motion can chatter a float.
+- The public broker has no authentication, so anyone who knows the topic could read telemetry or send commands. A real installation needs a private broker, TLS and credentials.
+- Setpoints changed over MQTT are not saved and return to defaults after a reboot.
 
 ## License
 

@@ -39,3 +39,15 @@ stateDiagram-v2
 - **Latched faults.** A fault stays until a person presses reset, so an intermittent problem cannot silently clear itself and restart the pump.
 - **Outputs applied on every state change.** The relay and LEDs update immediately inside `enterState()`, so a fault stops the pump without waiting for the next tick.
 - **First no-flow window includes priming time.** The first check happens after `FLOW_GRACE_MS + FLOW_WINDOW_MS`, and later checks every `FLOW_WINDOW_MS`.
+
+## Remote modes (Stage 2)
+
+A remote mode modifies the transitions above. It does not add states, so the diagram is unchanged.
+
+| Mode | Effect on transitions |
+|---|---|
+| `auto` | Normal behaviour (default) |
+| `hold` | `IDLE` never starts a fill, and `FILLING` or `SOURCE_LOW` go straight to `IDLE`. The pump is forced off. |
+| `force` | `IDLE` starts a fill whenever the level is below the stop level, not only at or below the start level. The fill ends at the stop level or when the float trips, then the mode returns to `auto`. |
+
+Every interlock still applies in every mode: float, source, no-flow, sensor fault and the minimum off time. `hold` and `force` expire after `MANUAL_TIMEOUT_MS`, and any fault returns the mode to `auto`. Details are in [`mqtt.md`](mqtt.md).

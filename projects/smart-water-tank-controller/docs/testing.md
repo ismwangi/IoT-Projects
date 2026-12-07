@@ -29,3 +29,7 @@ t=42s dist=88.0cm level=32.0% float=0 src=1 pump=1 state=FILLING
 | `src` | 1 = source water present |
 | `pump` | 1 = relay energised |
 | `state` | Current state machine state |
+
+## MQTT tests
+
+The Stage 2 remote-control tests (connection, telemetry, setpoints, hold, force, rejected commands, last-will, stale commands, network failure) are in [`mqtt.md`](mqtt.md#testing).
