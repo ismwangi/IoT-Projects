@@ -4,7 +4,7 @@ A simulated ESP32 water tank controller built in [Wokwi](https://wokwi.com). It 
 
 > **Status:** Stage 1 (local control) is complete and verified in the Wokwi simulator. Stage 2 (WiFi + MQTT) and Stage 3 (dashboard) are planned. See the [Roadmap](#roadmap).
 
-**Wokwi project:** _add your project link here after saving it on wokwi.com_
+**Wokwi project:** https://wokwi.com/projects/482219648153724929
 
 ## Features
 
