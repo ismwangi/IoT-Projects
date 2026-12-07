@@ -6,6 +6,26 @@ A simulated ESP32 water tank controller built in [Wokwi](https://wokwi.com). It 
 
 **Wokwi project:** https://wokwi.com/projects/482219648153724929
 
+## Screenshots
+
+Evidence from the running system. The Wokwi simulation, the public MQTT broker and the Node-RED dashboard are all live at the same time.
+
+**Wokwi simulation.** The HC-SR04 distance slider is set to 88 cm (about 31% level), the pump is running (green LED), and the serial monitor shows `mode=auto mqtt=1 state=FILLING` every second.
+
+![Wokwi simulation running the controller](evidence/01-wokwi-simulation.png)
+
+**MQTT telemetry.** HiveMQ's browser client subscribed to `isaacmwangi/tank01/#`, receiving the controller's JSON telemetry through the public broker.
+
+![HiveMQ MQTT client showing telemetry](evidence/02-hivemq-mqtt-client.png)
+
+**Node-RED dashboard.** Tank-shaped level gauge and the controller status panel: online, state, mode, pump, float switch, source, sensor distance, setpoints and last event.
+
+![Node-RED dashboard overview](evidence/03-node-red-dashboard-overview.png)
+
+**Dashboard history and controls.** Level history with the start and stop thresholds, plus the remote-control buttons and setpoints box. The threshold lines briefly move where new setpoints were sent remotely, then return to the defaults.
+
+![Node-RED dashboard level history and remote controls](evidence/04-node-red-dashboard-history-and-controls.png)
+
 ## Features
 
 - **Hysteresis control:** pump starts at 25% or below and stops at 90% or above, so the relay never chatters around a single threshold.
