@@ -2,7 +2,7 @@
 
 A simulated ESP32 water tank controller built in [Wokwi](https://wokwi.com). It measures tank level with an ultrasonic sensor and runs a pump through a relay. The control logic is written the way a PLC engineer would write it: hysteresis, interlocks, latched faults, and a clear state machine.
 
-> **Status:** Stage 1 (local control) and Stage 2 (WiFi + MQTT monitoring and remote control) are complete and verified in the Wokwi simulator. Stage 3 (dashboard) is planned. See the [Roadmap](#roadmap).
+> **Status:** Stages 1 to 3 are complete and verified: local control, WiFi + MQTT monitoring and remote control (both in the Wokwi simulator), and a Node-RED dashboard running against the simulation. See the [Roadmap](#roadmap).
 
 **Wokwi project:** https://wokwi.com/projects/482219648153724929
 
@@ -21,6 +21,7 @@ A simulated ESP32 water tank controller built in [Wokwi](https://wokwi.com). It 
 - **MQTT telemetry:** level, pump state, mode and setpoints published as JSON, with online/offline status and an event log.
 - **Safe remote control:** `auto`, `hold` and `force` modes and adjustable start/stop levels. Remote commands cannot override any interlock, overrides expire on their own, and faults can only be reset at the device.
 - **Network-independent control:** WiFi and MQTT never block or gate the control logic. If the broker is down, the tank is still controlled.
+- **Live dashboard:** a Node-RED Dashboard 2.0 page with a tank-shaped level gauge, status panel, level history chart, remote-control buttons and fault alerts.
 
 ## Hardware (simulated)
 
@@ -86,6 +87,12 @@ The controller publishes to and listens on topics under `isaacmwangi/tank01/` on
 
 Use any MQTT client (for example HiveMQ's browser client) connected to `broker.hivemq.com`. Full topic reference, safety design and the 12-step test list are in [`docs/mqtt.md`](docs/mqtt.md).
 
+## Dashboard (Node-RED)
+
+A web dashboard that subscribes to the same MQTT topics and sends the same commands. It shows the tank level, pump, mode and state, a one-hour level chart with the start and stop thresholds, and pop-up alerts for faults and rejected commands. Buttons switch between `auto`, `hold` and `force`, and a text box changes the setpoints.
+
+Import [`dashboard/tank-dashboard-flow.json`](dashboard/tank-dashboard-flow.json) into Node-RED with the `@flowfuse/node-red-dashboard` package installed. Setup, import steps and the test list are in [`docs/dashboard.md`](docs/dashboard.md).
+
 ## How it works
 
 The controller runs a once-per-second control tick: read inputs, apply safety interlocks, run the state machine, drive outputs, log. Faults are latched and only the reset button clears them. See [`docs/state-machine.md`](docs/state-machine.md) for the full state diagram and transition table.
@@ -112,7 +119,7 @@ Timings are shortened for simulation. Scale them up for a real installation.
 
 - [x] **Stage 1:** local control, interlocks, OLED, serial telemetry
 - [x] **Stage 2:** WiFi + MQTT telemetry and remote commands (hold/force modes, setpoints) with interlocks preserved
-- [ ] **Stage 3:** Node-RED dashboard with live level, history and alerts
+- [x] **Stage 3:** Node-RED dashboard with live level, history, alerts and remote-control buttons
 - [ ] **Stage 4:** persistent settings, runtime counters and daily usage estimate
 
 ## Notes for a real build

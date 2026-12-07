@@ -7,7 +7,7 @@ A growing portfolio of practical Internet of Things (IoT) engineering projects f
 | Project | Description | Status |
 |---|---|---|
 | [PowerSense – IoT Energy Monitoring & Protection](projects/powersense-energy-monitor/README.md) | ESP32-based energy-monitoring and protection prototype with OLED feedback, fault handling, and MQTT telemetry | Validated in Wokwi simulation |
-| [Smart Water Tank Controller](projects/smart-water-tank-controller/README.md) | ESP32 tank-level controller with hysteresis, dry-run and no-flow protection, latched faults, OLED feedback, and MQTT telemetry with interlock-respecting remote control | Validated in Wokwi simulation |
+| [Smart Water Tank Controller](projects/smart-water-tank-controller/README.md) | ESP32 tank-level controller with hysteresis, dry-run and no-flow protection, latched faults, OLED feedback, MQTT telemetry with interlock-respecting remote control, and a Node-RED dashboard | Validated in Wokwi simulation |
 
 ## Technology areas
 
