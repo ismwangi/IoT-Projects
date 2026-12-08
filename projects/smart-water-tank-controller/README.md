@@ -26,6 +26,10 @@ Evidence from the running system. The Wokwi simulation, the public MQTT broker a
 
 ![Node-RED dashboard level history and remote controls](evidence/04-node-red-dashboard-history-and-controls.png)
 
+**Interlock rejection.** A `force` command sent while the tank is at 96%, above the stop level, is rejected. The dashboard raises an orange notification and logs it as the last event ("command rejected: tank already at stop level"), and the controller stays IDLE with the pump OFF.
+
+![Dashboard showing a rejected command](evidence/05-dashboard-command-rejected.png)
+
 ## Features
 
 - **Hysteresis control:** pump starts at 25% or below and stops at 90% or above, so the relay never chatters around a single threshold.
@@ -123,9 +127,9 @@ The controller runs a once-per-second control tick: read inputs, apply safety in
 |---|---|---|
 | `DIST_FULL_CM` / `DIST_EMPTY_CM` | 20 / 120 | Sensor-to-water distance at 100% / 0% |
 | `LEVEL_ON_DEFAULT` / `LEVEL_OFF_DEFAULT` | 25 / 90 | Hysteresis thresholds (adjustable over MQTT) |
-| `MIN_OFF_MS` | 5000 | Minimum pump-off time (real pumps: 3 to 5 minutes) |
+| `MIN_OFF_MS` | 2000 | Minimum pump-off time (real pumps: 3 to 5 minutes) |
 | `FLOW_GRACE_MS` | 5000 | Priming allowance before no-flow checking |
-| `FLOW_WINDOW_MS` | 20000 | Window in which the level must rise |
+| `FLOW_WINDOW_MS` | 10000 | Window in which the level must rise. The first check comes after `FLOW_GRACE_MS` plus this, so 15 s after the pump starts. |
 | `MIN_RISE_PCT` | 1.0 | Required rise per window |
 | `SENSOR_FAIL_TICKS` | 3 | Consecutive bad reads before a sensor fault |
 | `SOURCE_RETURN_MS` | 5000 | Source must be stable this long before resuming |
