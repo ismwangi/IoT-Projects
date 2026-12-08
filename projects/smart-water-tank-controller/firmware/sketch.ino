@@ -1,10 +1,5 @@
 /*
-  Smart Water Tank Controller - Stage 2 (WiFi + MQTT)
-  Board : ESP32 DevKit V1 (Wokwi) - same wiring as Stage 1, no new parts
-
-  The Stage 1 control logic is unchanged and never depends on the network.
-  WiFi/MQTT only report status and accept commands. If the network or broker
-  is down the controller keeps running exactly as in Stage 1.
+  Board : ESP32 DevKit V1 (Wokwi)
 
   Sensor is mounted at the TOP of the tank, looking down at the water.
   Smaller distance = fuller tank.
@@ -70,9 +65,9 @@ constexpr float DIST_EMPTY_CM = 120.0f;  // water here = 0 %
 constexpr float    LEVEL_ON_DEFAULT   = 25.0f;
 constexpr float    LEVEL_OFF_DEFAULT  = 90.0f;
 constexpr uint32_t TICK_MS            = 1000;   // control loop period
-constexpr uint32_t MIN_OFF_MS         = 5000;   // anti short-cycle (real: 3-5 min)
+constexpr uint32_t MIN_OFF_MS         = 2000;   // anti short-cycle (real: 3-5 min)
 constexpr uint32_t FLOW_GRACE_MS      = 5000;   // pump priming allowance
-constexpr uint32_t FLOW_WINDOW_MS     = 20000;  // level must rise within each window
+constexpr uint32_t FLOW_WINDOW_MS     = 10000;  // level must rise within each window
 constexpr float    MIN_RISE_PCT       = 1.0f;   // required rise per window
 constexpr uint8_t  SENSOR_FAIL_TICKS  = 3;      // consecutive bad reads = fault
 constexpr uint32_t SOURCE_RETURN_MS   = 5000;   // source must be stable this long
